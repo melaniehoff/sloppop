@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Slop Pop · add a song</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body class="look-phone">
+<p class="conn" hidden>reconnecting</p>
+
+<h1 class="brand"><span data-event="title">Slop Pop</span> <b data-event="subtitle">Karaoke</b></h1>
+<img class="look-cover" alt="" src="look/dancehall-cd.jpg">
+
+<div id="mine"></div>
+
+<div class="look-panel" id="watch" hidden>
+<p class="lede" data-watch-now></p>
+<button type="button" data-watch>Watch on my phone</button>
+<div data-watch-frame hidden style="position:relative;width:100%;aspect-ratio:16/9;background:#000;margin-top:.75em;overflow:hidden"></div>
+<p class="hint" data-watch-note hidden></p>
+</div>
+
+<div class="look-panel">
+
+<div class="tabs" role="tablist">
+  <button type="button" data-mode="karaoke" aria-pressed="true">Karaoke</button>
+  <button type="button" data-mode="swap" aria-pressed="false">Lyric swap</button>
+</div>
+<p class="lede" data-for="swap" hidden>Sing one song's lyrics over another song's music.</p>
+
+<form id="form" autocomplete="off">
+  <label class="field">
+    <span>your name</span>
+    <input name="singer" maxlength="60" required placeholder="e.g. riley">
+  </label>
+
+  <div data-for="karaoke">
+    <div class="field">
+      <span class="label">song</span>
+      <div class="row">
+        <input name="title" maxlength="120" placeholder="artist and song">
+        <button type="button" data-search="karaoke">Find on YouTube</button>
+      </div>
+      <ul class="results" data-yt="karaoke"></ul>
+    </div>
+    <details class="field manual" data-manual="url" hidden>
+      <summary>or paste a YouTube link</summary>
+      <input name="url" inputmode="url" placeholder="paste the link here">
+      <p class="hint">In YouTube, tap Share, then Copy link, then paste it here. A playlist link works too.</p>
+      <label class="check" hidden><input type="checkbox" name="wholePlaylist"> queue the whole playlist</label>
+    </details>
+    <p class="hint warn" data-urlcheck></p>
+  </div>
+
+  <div data-for="swap" hidden>
+    <label class="field" data-pairings hidden>
+      <span>saved pairings</span>
+      <select name="pairingId"><option value="">make my own</option></select>
+    </label>
+
+    <div data-own>
+      <div class="field">
+        <span class="label">lyrics from</span>
+        <div class="row">
+          <input name="lyricsFrom" maxlength="120" placeholder="e.g. Paparazzi, Lady Gaga">
+          <button type="button" data-lyrics>Find lyrics</button>
+        </div>
+        <ul class="results" data-results></ul>
+      </div>
+      <div class="field">
+        <span class="label">music from</span>
+        <div class="row">
+          <input name="musicFrom" maxlength="120" placeholder="e.g. Nicole Kidman, ADÉLA">
+          <button type="button" data-search="swap">Find on YouTube</button>
+        </div>
+        <ul class="results" data-yt="swap"></ul>
+      </div>
+      <details class="field manual" data-manual="swapUrl" hidden>
+        <summary>or paste a YouTube link</summary>
+        <input name="swapUrl" inputmode="url" placeholder="paste a YouTube link">
+        <p class="hint">A karaoke version works best, so the original singer stays out of your way.</p>
+      </details>
+      <p class="hint warn" data-swapcheck></p>
+      <label class="field" data-files hidden>
+        <span>or a song on the laptop</span>
+        <select name="file"><option value="">none</option></select>
+      </label>
+      <details class="field manual" data-manual="lyrics">
+        <summary>paste or edit the lyrics</summary>
+        <textarea name="lyrics" placeholder="Paste the lyrics. A blank line starts a new section. Two lines show on screen at a time."></textarea>
+      </details>
+    </div>
+  </div>
+
+  <button class="submit hot" type="submit">Add me to the queue</button>
+  <p class="msg" role="status"></p>
+</form>
+</div>
+
+<div class="look-panel">
+
+<h2>The queue</h2>
+<ol class="list" id="queue"></ol>
+</div>
+
+<nav class="pages pages-end"><a href="/sing">lyric remote</a></nav>
+
+<script src="shared.js"></script>
+<script src="client.js"></script>
+<script src="request.js"></script>
+<script src="watch.js"></script>
+<script src="look.js"></script>
+</body>
+</html>

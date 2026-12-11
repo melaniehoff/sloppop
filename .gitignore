@@ -1,0 +1,9 @@
+data/
+music/*
+!music/.keep
+.DS_Store
+.env
+cache/
+inspo-masks/
+node_modules/
+CLAUDE.local.md

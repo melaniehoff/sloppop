@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Slop Pop · lyric remote</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="sing.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body class="sing look-phone">
+<nav class="pages"><a href="/">add a song</a></nav>
+<p class="conn" hidden>reconnecting</p>
+
+<header class="top look-panel">
+  <p class="who"></p>
+  <p class="pair"></p>
+</header>
+
+<section id="live" class="look-panel" hidden>
+  <div class="modes" hidden>
+    <button type="button" data-mode="buttons" aria-pressed="true">Next button</button>
+    <button type="button" data-mode="scroll" aria-pressed="false">Scroll</button>
+  </div>
+  <p class="hint scrollhint scroll-only" hidden>Scroll the lyrics. The big screen follows.</p>
+  <ol class="reel scroll-only"></ol>
+  <div class="preview buttons-only">
+    <div class="now"></div>
+    <div class="soon"></div>
+  </div>
+  <p class="count"></p>
+  <p class="hint readonly" hidden>Only the singer's phone can move these lyrics.</p>
+  <button type="button" class="selfpause" hidden>Pause my song</button>
+
+  <div class="buttons-only">
+  <h2>Jump to</h2>
+  <ol class="chunks"></ol>
+  </div>
+
+  <div class="editor">
+  <h2>Edit lyrics</h2>
+  <p class="hint">A blank line starts a new section. Lines in [brackets] are skipped.</p>
+  <textarea class="edit"></textarea>
+  <div class="edit-row">
+    <label class="check">lines on screen
+      <select class="per"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+    </label>
+    <button type="button" class="save">Save lyrics</button>
+  </div>
+  </div>
+  <p class="msg"></p>
+</section>
+
+<section id="idle" class="look-panel" hidden>
+  <p class="lede">No lyric swap is playing. This page becomes the remote when one starts.</p>
+  <h2>Coming up</h2>
+  <ol class="list upcoming"></ol>
+</section>
+
+<nav class="pad" hidden>
+  <button type="button" class="back">Back</button>
+  <button type="button" class="next hot">Next</button>
+</nav>
+
+<script src="shared.js"></script>
+<script src="client.js"></script>
+<script src="sing.js"></script>
+<script src="look.js"></script>
+</body>
+</html>

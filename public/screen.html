@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop Pop · projector</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body class="screen">
+
+<div class="look-bg">
+  <img alt="">
+  <img alt="">
+</div>
+
+<section id="lounge" class="view">
+  <div class="art"></div>
+  <div class="haze"><i></i></div>
+  <div class="floor"><div class="grid"></div></div>
+  <div class="streaks"></div>
+  <div class="star"></div>
+
+  <h1 class="title"><span class="t1" data-event="title">Slop Pop</span><span class="t2" data-event="subtitle">Karaoke</span></h1>
+
+  <div class="next" hidden>
+    <p class="next-cue">up next</p>
+    <p class="next-name"></p>
+    <p class="next-song"></p>
+    <p class="next-count"></p>
+    <div class="next-remote" hidden>
+      <img alt="" src="/qr.svg?to=sing&dark=%23fff&light=%23000">
+      <p>lyric remote</p>
+    </div>
+  </div>
+
+  <ol class="later"></ol>
+
+  <aside class="join">
+    <img alt="" src="/qr.svg?to=request&dark=%23fff&light=%23000">
+    <div>
+      <p class="join-cue">scan to add a song</p>
+      <p class="join-url"></p>
+    </div>
+  </aside>
+
+  <p class="credit"></p>
+</section>
+
+<section id="karaoke" class="view" hidden>
+  <div class="slot" id="slot-karaoke"></div>
+  <div class="bar">
+    <p class="who"><span class="singer"></span><span class="song"></span><span class="paused" hidden>paused</span></p>
+    <p class="upnext"></p>
+    <p class="qr-cap">add a song<br>watch on your phone</p>
+    <img class="mini-qr" alt="" src="/qr.svg?to=request&dark=%23fff&light=%23000">
+  </div>
+</section>
+
+<section id="swap" class="view" hidden>
+  <div class="side">
+    <div class="slot" id="slot-swap"></div>
+    <p class="singer"></p>
+    <p class="pair"><span class="pair-l"></span><span class="pair-m"></span></p>
+    <p class="paused" hidden>paused</p>
+    <p class="progress"></p>
+  </div>
+  <div class="lyrics">
+    <div class="now"></div>
+    <div class="soon"></div>
+  </div>
+  <div class="floor faint"><div class="grid"></div></div>
+  <div class="song-qrs">
+    <figure><img alt="" src="/qr.svg?to=request&dark=%23fff&light=%23000"><figcaption>add a song</figcaption></figure>
+    <figure><img alt="" src="/qr.svg?to=sing&dark=%23fff&light=%23000"><figcaption>lyric remote</figcaption></figure>
+  </div>
+</section>
+
+<div class="look-burst" hidden><span>UP<br>NEXT</span><b></b></div>
+<div class="look-card" hidden><p class="t"></p><p class="s"></p><p class="by"></p></div>
+
+<div id="yt-frame"><div id="yt"></div></div>
+<audio id="audio" preload="auto"></audio>
+
+<p id="notice" hidden></p>
+<p class="conn" hidden>reconnecting</p>
+<div id="remote"></div>
+
+<div id="setup">
+  <p class="setup-title">Slop Pop</p>
+  <p class="setup-cue">click to start</p>
+  <p class="setup-hint">press F for full screen</p>
+</div>
+
+<script src="shared.js"></script>
+<script src="client.js"></script>
+<script src="screen.js"></script>
+<script src="look.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

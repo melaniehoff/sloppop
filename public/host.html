@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Slop Pop · host</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="host.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body class="host look-host">
+<nav class="pages"><a href="/">add a song</a><a href="/sing">lyric remote</a></nav>
+<p class="conn" hidden>reconnecting</p>
+
+<h1 class="brand"><span data-event="title">Slop Pop</span> <b>host</b></h1>
+
+<form id="pin" hidden>
+  <label class="field"><span>host PIN</span><input name="pin" inputmode="numeric" autocomplete="off"></label>
+  <button type="submit">Unlock</button>
+</form>
+
+<div class="cols">
+  <div class="col">
+    <section id="now">
+      <h2>On now</h2>
+      <p class="now-who"></p>
+      <p class="now-what"></p>
+      <p class="now-phase"></p>
+      <div class="buttons" id="transport"></div>
+      <details class="manual lyric-backup" hidden>
+        <summary>lyrics backup</summary>
+        <div class="lyric-pad">
+          <button type="button" data-chunk="-1">Back</button>
+          <span class="lyric-count"></span>
+          <button type="button" data-chunk="1" class="hot">Next</button>
+        </div>
+        <p class="hint lyric-now"></p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Settings</h2>
+      <label class="check"><input type="checkbox" id="auto"> start the next song automatically</label>
+      <label class="check">intermission <input type="number" id="inter" min="0" max="300" step="5"> seconds</label>
+    </section>
+
+    <section class="links">
+      <h2>Links</h2>
+      <div class="qrs">
+        <figure><img alt="" src="/qr.svg?to=request&dark=%23000&light=%23e6ccde"><figcaption>add a song<br><span data-url="request"></span></figcaption></figure>
+        <figure><img alt="" src="/qr.svg?to=sing&dark=%23000&light=%23e6ccde"><figcaption>lyric remote<br><span data-url="sing"></span></figcaption></figure>
+      </div>
+      <p class="hint"><a href="/screen" target="_blank">open the projector page</a> · <a href="/" target="_blank">open the request form</a></p>
+    </section>
+  </div>
+
+  <div class="col">
+    <section>
+      <h2>Queue</h2>
+      <ol class="rows" id="queue"></ol>
+    </section>
+
+    <section>
+      <h2>Played</h2>
+      <ol class="rows" id="played"></ol>
+      <button type="button" class="ghost" id="clear-played" hidden>clear played list</button>
+    </section>
+
+    <section>
+      <h2>Saved pairings</h2>
+      <ol class="rows" id="pairings"></ol>
+      <p class="hint">Save any lyric swap from its edit panel. Guests can pick saved pairings on the request form.</p>
+    </section>
+  </div>
+</div>
+
+<p class="toast msg" role="status"></p>
+
+<script src="shared.js"></script>
+<script src="client.js"></script>
+<script src="host.js"></script>
+</body>
+</html>
